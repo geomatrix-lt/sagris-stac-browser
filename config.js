@@ -1,8 +1,9 @@
 export default {
-    catalogUrl: null,
-    catalogTitle: "STAC Browser",
+    catalogUrl: "https://odcube.landimage.info/stac",
+    catalogTitle: "SAGRIS Sentinel-1 Data Cube",
     catalogImage: null,
-    allowExternalAccess: true, // Must be true if catalogUrl is not given
+    allowExternalAccess: true,
+    allowedApiMethods: ["GET", "POST"], // Must be true if catalogUrl is not given
     allowedDomains: [],
     detectLocaleFromBrowser: true,
     storeLocale: true,
@@ -35,7 +36,7 @@ export default {
     displayOverview: true,
     buildTileUrlTemplate: null,
     getMapSourceOptions: null,
-    pathPrefix: "/",
+    pathPrefix: "/browser/",
     historyMode: "history",
     cardViewMode: "cards",
     cardViewSort: "asc",

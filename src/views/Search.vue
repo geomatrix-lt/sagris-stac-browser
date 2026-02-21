@@ -51,6 +51,19 @@
             :pagination="pagination" :loading="loading" @paginate="loadResults"
             :count="totalCount" :apiFilters="itemFilters"
           />
+
+
+          <div v-if="results.length > 0 && !isCollectionSearch" class="export-buttons mt-3 mb-3">
+            <b-button variant="outline-secondary" size="sm" @click="exportGeoJSON" class="me-2">
+              ⬇ Download GeoJSON
+            </b-button>
+            <b-button variant="outline-secondary" size="sm" @click="exportCSV">
+              ⬇ Download CSV
+            </b-button>
+            <small class="ms-2 text-muted">{{ results.length }} item(s) on current page</small>
+          </div>
+
+
         </template>
       </b-col>
     </b-row>
@@ -227,6 +240,54 @@ export default defineComponent({
     }
   },
   methods: {
+
+
+    exportGeoJSON() {
+      const fc = {
+        type: "FeatureCollection",
+        features: (this.data.features || []).map(f => ({
+          type: "Feature",
+          id: f.id,
+          geometry: f.geometry,
+          properties: f.properties,
+          assets: f.assets,
+          collection: f.collection,
+          links: f.links
+        }))
+      };
+      const blob = new Blob([JSON.stringify(fc, null, 2)], {type: "application/geo+json"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "stac_search_results.geojson";
+      a.click();
+      URL.revokeObjectURL(url);
+    },
+    exportCSV() {
+      const rows = [["id", "collection", "datetime", "bbox", "asset_href"]];
+      (this.data.features || []).forEach(f => {
+        const p = f.properties || {};
+        const assetKeys = Object.keys(f.assets || {});
+        const href = assetKeys.length > 0 ? (f.assets[assetKeys[0]].href || "") : "";
+        rows.push([
+          f.id || "",
+          f.collection || "",
+          p.datetime || p.start_datetime || "",
+          (f.bbox || []).join(" "),
+          href
+        ]);
+      });
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], {type: "text/csv"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "stac_search_results.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    },
+
+
     openItemSearch() {
       this.itemFilters.collections = Object.keys(this.selectedCollections);
       this.activeSearch = 'search-items-tab';

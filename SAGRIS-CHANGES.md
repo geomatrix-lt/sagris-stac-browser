@@ -240,6 +240,20 @@ sudo apt install libnginx-mod-http-subs-filter
 
 ---
 
+## Acknowledgements
+
+This work was carried out by Geomatrix UAB as part of the SAGRIS project — Open Data Cube of Analysis-Ready SAR Data — funded by the European Space Agency (ESA) under the General Support Technology Programme (GSTP).
+
+The SAGRIS Sentinel-1 Data Cube provides open access to analysis-ready SAR imagery
+covering Europe (2015–2026), serving agricultural monitoring, land cover mapping,
+and environmental applications.
+
+    ESA GSTP Programme: https://www.esa.int/Enabling_Support/Space_Engineering_Technology/GSTP
+    SAGRIS Data Cube: https://odcube.landimage.info
+    Geomatrix UAB: https://www.geomatrix.lt
+
+---
+
 ## Future Work
 
 - Submit export feature (Search.vue) as a pull request to upstream radiantearth/stac-browser
